@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b18">
+  <title>NEON LAB — Test Website</title>
+  <style>
+    :root { color-scheme: dark; --cyan:#58e7ff; --purple:#a78bfa; --muted:#a8b0c7; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: #f5f7ff;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      background: radial-gradient(ellipse at 15% 10%, #20275b 0, transparent 38%),
+                  radial-gradient(ellipse at 90% 80%, #351b57 0, transparent 35%), #080b18;
+    }
+    .wrap { width: min(1050px, 92%); margin: auto; }
+    header { display:flex; align-items:center; justify-content:space-between; padding:25px 0; }
+    .logo { font-weight:900; letter-spacing:3px; color:var(--cyan); }
+    .status { color:#9ef5c8; font-size:13px; border:1px solid #285b4b; padding:7px 11px; border-radius:30px; }
+    main { padding:70px 0 55px; }
+    .tag { color:var(--cyan); letter-spacing:4px; font-size:12px; font-weight:800; }
+    h1 { font-size:clamp(42px, 8vw, 82px); line-height:1.02; margin:18px 0; max-width:800px; }
+    h1 span { background:linear-gradient(90deg,var(--cyan),var(--purple)); color:transparent; background-clip:text; }
+    .intro { color:var(--muted); font-size:18px; line-height:1.7; max-width:620px; }
+    .actions { display:flex; gap:13px; flex-wrap:wrap; margin:30px 0 55px; }
+    button, .secondary { border:0; border-radius:12px; padding:14px 20px; font-weight:800; cursor:pointer; font-size:14px; }
+    button { color:#07101b; background:linear-gradient(100deg,var(--cyan),#a9a0ff); box-shadow:0 8px 30px #58e7ff30; }
+    button:hover { transform:translateY(-2px); }
+    .secondary { color:#e8eaff; background:#ffffff0b; border:1px solid #ffffff24; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:15px; }
+    .card { background:#ffffff09; border:1px solid #ffffff18; border-radius:18px; padding:22px; backdrop-filter:blur(10px); }
+    .icon { font-size:25px; }
+    h2 { font-size:18px; margin:13px 0 8px; }
+    .card p { color:var(--muted); font-size:14px; line-height:1.6; margin:0; }
+    #result { color:var(--cyan); min-height:25px; margin-top:18px; font-weight:700; }
+    footer { border-top:1px solid #ffffff18; color:#7f89a5; padding:22px 0 30px; font-size:13px; }
+    @media (max-width:600px) { main {padding-top:45px;} header {padding:18px 0;} .intro {font-size:16px;} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">✦ NEON LAB</div>
+      <div class="status">● SYSTEM ONLINE</div>
+    </header>
+
+    <main>
+      <div class="tag">YOUR FIRST GITHUB PAGES PROJECT</div>
+      <h1>Welcome to the<br><span>Neon Universe.</span></h1>
+      <p class="intro">अगर तुम यह वेबसाइट देख पा रहे हो, तो तुम्हारी GitHub Pages hosting काम कर रही है। यह तुम्हारी पहली deployment का छोटा-सा टेस्ट है।</p>
+
+      <div class="actions">
+        <button onclick="runTest()">RUN WEBSITE TEST ↗</button>
+        <a class="secondary" href="https://github.com/" target="_blank" rel="noopener">OPEN GITHUB</a>
+      </div>
+
+      <section class="grid">
+        <article class="card">
+          <div class="icon">🌐</div>
+          <h2>Hosting</h2>
+          <p>तुम्हारी वेबसाइट GitHub Pages पर पब्लिश हो सकती है।</p>
+        </article>
+        <article class="card">
+          <div class="icon">⚡</div>
+          <h2>JavaScript</h2>
+          <p>नीचे दिया टेस्ट बटन JavaScript से काम करता है।</p>
+        </article>
+        <article class="card">
+          <div class="icon">📱</div>
+          <h2>Responsive</h2>
+          <p>यह पेज मोबाइल और कंप्यूटर दोनों पर फिट होगा।</p>
+        </article>
+      </section>
+      <div id="result" role="status" aria-live="polite"></div>
+    </main>
+
+    <footer>NEON LAB © 2026 · Built for your first GitHub Pages test</footer>
+  </div>
+
+  <script>
+    function runTest() {
+      const result = document.getElementById('result');
+      result.textContent = '✓ SUCCESS! HTML, CSS और JavaScript सही से काम कर रहे हैं।';
+    }
+  </script>
+</body>
+</html>
